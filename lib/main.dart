@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:focus_flow_app/views/splash/splash_page.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'view_models/todo_view_model.dart';
-
+import 'views/splash/splash_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+   await Supabase.initialize(
+    url: 'https://egubxcvaontfdetcejqr.supabase.co',
+    anonKey: 'sb_publishable_f7msHdggb7jyIVdXS-DmcQ_bsODxjbS',
+  );
+
+
   final viewModel = TodoViewModel();
-  await viewModel.initStorage(); 
+  await viewModel.initApp();
+
 
   runApp(
     ChangeNotifierProvider<TodoViewModel>.value(
-      value: viewModel, 
+      value: viewModel,
       child: const FocusFlowApp(),
     ),
   );
@@ -26,30 +33,23 @@ class FocusFlowApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'FocusFlow',
-      
-     
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepPurple,
-          brightness: Brightness.light, // Ачык режим
+          brightness: Brightness.light,
         ),
         useMaterial3: true,
       ),
-
-      // Телефон караңгы режимге өткөндө бул түстөр автоматтык түрдө иштей баштайт
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepPurple,
-          brightness: Brightness.dark, // Караңгы режим
-          surface: const Color(0xFF1E1E2E), // Карточкалардын караңгы фону
+          brightness: Brightness.dark,
+          surface: const Color(0xFF1E1E2E),
         ),
-        scaffoldBackgroundColor: const Color(0xFF121214), // экрандын кара фону
+        scaffoldBackgroundColor: const Color(0xFF121214),
         useMaterial3: true,
       ),
-
-      
-      themeMode: ThemeMode.system, 
-
+      themeMode: ThemeMode.system,
       home: const SplashPage(),
     );
   }
